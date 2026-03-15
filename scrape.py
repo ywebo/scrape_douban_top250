@@ -275,34 +275,9 @@ def main():
         success = crawler.run()
         
         if success:
-            print("\n操作选项:")
-            print("1. 查看前10部电影")
-            print("2. 按评分排序查看")
-            print("3. 退出")
-            
-            while True:
-                choice = input("\n请选择操作 (1-3): ").strip()
-                
-                if choice == "1":
-                    print("\n前10部电影:")
-                    for i, movie in enumerate(crawler.movies[:10], 1):
-                        print(f"{i}. {movie['电影名称']} - {movie['评分']}分")
-                
-                elif choice == "2":
-                    # 按评分排序
-                    sorted_movies = sorted(crawler.movies, 
-                                          key=lambda x: float(x['评分']), 
-                                          reverse=True)
-                    print("\n按评分排序:")
-                    for i, movie in enumerate(sorted_movies[:10], 1):
-                        print(f"{i}. {movie['电影名称']} - {movie['评分']}分")
-                
-                elif choice == "3":
-                    print("程序退出")
-                    break
-                
-                else:
-                    print("无效选择，请重新输入")
+            print("\n程序执行完成，已退出。")
+        else:
+            print("\n程序执行结束，但未成功获取数据。")
     
     except KeyboardInterrupt:
         print("\n\n用户中断程序")
